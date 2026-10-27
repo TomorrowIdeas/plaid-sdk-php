@@ -2,9 +2,9 @@
 
 namespace TomorrowIdeas\Plaid\Tests;
 
-use Capsule\Response;
-use Shuttle\Handler\MockHandler;
-use Shuttle\Shuttle;
+use Nimbly\Capsule\Response;
+use Nimbly\Shuttle\Handler\MockHandler;
+use Nimbly\Shuttle\Shuttle;
 use TomorrowIdeas\Plaid\Plaid;
 use TomorrowIdeas\Plaid\PlaidRequestException;
 
@@ -28,7 +28,7 @@ class ReportsTest extends TestCase
 		$this->assertEquals("secret", $response->params->secret);
 		$this->assertEquals(["access_token1", "access_token2"], $response->params->access_tokens);
 		$this->assertEquals(30, $response->params->days_requested);
-		$this->assertEquals((object) [], $response->params->options);
+		$this->assertEquals((object)[], $response->params->options);
 	}
 
 	public function test_refresh_asset_report(): void
@@ -43,7 +43,7 @@ class ReportsTest extends TestCase
 		$this->assertEquals("secret", $response->params->secret);
 		$this->assertEquals("asset_report_token", $response->params->asset_report_token);
 		$this->assertEquals(30, $response->params->days_requested);
-		$this->assertEquals((object) [], $response->params->options);
+		$this->assertEquals((object)[], $response->params->options);
 	}
 
 	public function test_filter_asset_report(): void
@@ -90,11 +90,11 @@ class ReportsTest extends TestCase
 
 	public function test_get_asset_report_pdf_throws_on_fail(): void
 	{
-		$httpClient = new Shuttle([
-			'handler' => new MockHandler([
-				new Response(400, "Bad Request")
+		$httpClient = new Shuttle(
+			new MockHandler([
+				new Response(400, "Bad Request"),
 			])
-		]);
+		);
 
 		$plaid = new Plaid("client_id", "secret");
 		$plaid->setHttpClient($httpClient);
